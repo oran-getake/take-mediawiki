@@ -79,6 +79,7 @@ $wgSpamRegex = [ "/(casino|viagra|cialis)/i" ];  // starter list, tune later (ar
 ## MediaWiki:Common.css (see articles/import.xml) so admins can tune live:
 ## white surfaces get a yellow outline (#d9a400 / #ecc94b),
 ## dark surfaces get a blue outline (#3d7bff).
+wfLoadSkin( 'Vector' );
 $wgDefaultSkin = "vector-2022";
 
 ## VisualEditor (bundled with MediaWiki 1.43; Parsoid is integrated in PHP)
