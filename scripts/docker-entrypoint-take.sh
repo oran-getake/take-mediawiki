@@ -84,5 +84,14 @@ fi
 
 chown -R www-data:www-data /var/www/html/images /var/www/html/cache 2>/dev/null || true
 
+# Apache MPM guard (runtime, in case the build-time a2dismod did not stick):
+# mod_php needs exactly one MPM (prefork). Log what is enabled, then remove
+# any event/worker MPM symlinks before handing over to Apache.
+echo "[take] MPM modules enabled: $(ls /etc/apache2/mods-enabled/ 2>/dev/null | grep -i mpm | tr '\n' ' ')"
+rm -f /etc/apache2/mods-enabled/mpm_event.conf /etc/apache2/mods-enabled/mpm_event.load \
+      /etc/apache2/mods-enabled/mpm_worker.conf /etc/apache2/mods-enabled/mpm_worker.load
+a2enmod mpm_prefork >/dev/null 2>&1 || true
+echo "[take] MPM modules after fix: $(ls /etc/apache2/mods-enabled/ 2>/dev/null | grep -i mpm | tr '\n' ' ')"
+
 echo "[take] starting: $*"
 exec docker-php-entrypoint "$@"
