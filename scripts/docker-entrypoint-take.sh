@@ -30,8 +30,33 @@ php -r '
   if (!$c->connect_errno) { $c->query("CREATE DATABASE IF NOT EXISTS `".$argv[5]."`"); }' \
   "$DB_HOST" "$DB_PORT" "$DB_USER" "$DB_PASS" "$DB_NAME" 2>/dev/null || true
 
-# Install / upgrade schema. update.php creates core tables on an empty DB
-# when LocalSettings.php is present, and upgrades them afterwards.
+# Fresh-install bootstrap: update.php in MW 1.43 cannot create the very
+# first tables when LocalSettings.php is already present (its settings
+# validation touches MessageCache -> the `page` table before any table
+# exists, and dies with DBQueryError 1146). So on an empty DB, apply the
+# generated core schema first, then let update.php upgrade / add the rest.
+HAS_PAGE=$(php -r '
+  $c = @new mysqli($argv[1], $argv[3], $argv[4], $argv[5], (int)$argv[2]);
+  if ($c->connect_errno) { echo "0"; exit; }
+  $r = $c->query("SELECT COUNT(*) AS n FROM information_schema.tables WHERE table_schema = \"".$argv[5]."\" AND table_name = \"page\"");
+  $row = $r ? $r->fetch_assoc() : null; echo $row ? $row["n"] : "0";' \
+  "$DB_HOST" "$DB_PORT" "$DB_USER" "$DB_PASS" "$DB_NAME" 2>/dev/null || echo "0")
+if [ "$HAS_PAGE" = "0" ]; then
+  echo "[take] empty DB detected: applying generated core schema ..."
+  SCHEMA=""
+  for cand in maintenance/tables-generated.sql maintenance/mysql/tables-generated.sql; do
+    if [ -f "$cand" ]; then SCHEMA="$cand"; break; fi
+  done
+  if [ -n "$SCHEMA" ]; then
+    MYSQL_PWD="$DB_PASS" mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" "$DB_NAME" < "$SCHEMA" \
+      || { echo "[take] ERROR: schema apply failed"; exit 1; }
+    echo "[take] core schema applied from $SCHEMA"
+  else
+    echo "[take] WARN: tables-generated.sql not found in image, relying on update.php"
+  fi
+fi
+
+# Install / upgrade schema (extension tables, site stats, migrations).
 echo "[take] running maintenance/update.php ..."
 php maintenance/update.php --quick || { echo "[take] ERROR: update.php failed"; exit 1; }
 
