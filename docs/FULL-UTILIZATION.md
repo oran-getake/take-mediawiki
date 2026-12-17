@@ -39,6 +39,14 @@
 4. 投入: take-web 稼働後に `maintenance/importDump.php` を一時ワーカー or 管理API経由で実行し、結果を db-ops.data_updates に記録
 5. 巡回: patrol_targets(take-wiki) を enabled 化した時点で、新着記事は `特別:最近の変更` の差分として patrol_results に残る
 
+## 最終続き便での更新（2026-12-18、本体公開後）
+
+- 本体 take-web が公開（https://take-web-production.up.railway.app/、デプロイSUCCESS・実測済み）
+- db-ops.sites: status を pre-release → **live** に更新、url を公開URLに更新（UPDATE 1・読み戻し確認済み）
+- patrol_targets(take-wiki): url を公開URLに更新（UPDATE 1・確認済み）。**enabled は false のまま維持**。理由: patrol-scheduler は DB URL 変数が未配線で db-patrol に未接続であり、今 enabled にしても実働しないこと＋既存ジョブ全OFF方針。有効化は scheduler 配線とセットで竹内さんの判断関門
+- db-records: host=wiki.tsunowa.jp の12レコードと実ページ12件をタイトル単位で照合し **全件一致**
+- 独自ドメイン wiki.tsunowa.jp: Railway 登録＋Cloudflare CNAME 追加済み、証明書は Railway 側検証待ち。発行後に MW_SERVER と各台帳URLを wiki.tsunowa.jp へ切替える
+
 ## 関門（未接続・未有効化のまま残すもの）
 
 - wiki 本体の公開（take-web 作成）が repo 関門で停止中 → 上記の死活・巡回は「登録済みだが対象サイト未公開」の状態
