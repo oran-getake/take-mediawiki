@@ -24,7 +24,7 @@
 | 30 | db-ops.sites 後段 | **更新済み**。status pre-release → **live**、url → https://take-web-production.up.railway.app/ に更新し読み戻し確認（UPDATE 1）。作業用一時ワーカー（take-temp-sql）は削除済み |
 | 31 | 巡回 patrol_targets | **URL更新のみ・有効化はしない判断**。take-wiki の url を公開URLに更新（UPDATE 1、読み戻し確認）。enabled は false のまま。理由: 巡回送出の patrol-scheduler は DB URL 変数が未配線で db-patrol に接続されておらず、今 enabled にしても巡回は実働しない。加えて既存ジョブ全OFF方針のため、有効化は竹内さんの判断関門として残す |
 | 32 | 生成台帳 db-records 照合 | **完全一致**。host=wiki.tsunowa.jp の12レコード（slug一覧）を読み出し、実ページ12件とタイトル単位で全件一致を確認 |
-| 33 | 独自ドメイン wiki.tsunowa.jp | **接続済み・証明書検証待ち**。Railway customDomainCreate 完了（id c7e004b9-…）、要求CNAME `wiki → d7fmb7b7.up.railway.app` を Cloudflare DNS（tsunowa.jp ゾーン）に DNS-only で追加済み（record de015496-…）。Railway側ステータスは CERTIFICATE_STATUS_TYPE_VALIDATING_OWNERSHIP のままで currentValue がまだ空＝Railway側チェッカーの反映待ち。証明書発行を確認してから MW_SERVER を https://wiki.tsunowa.jp に切替える（RUNBOOK §5 の順序どおり、未切替） |
+| 33 | 独自ドメイン wiki.tsunowa.jp | **接続済み・証明書検証待ち**。Railway customDomainCreate 完了（id c7e004b9-…）、要求CNAME `wiki → d7fmb7b7.up.railway.app` を Cloudflare DNS（tsunowa.jp ゾーン）に DNS-only で追加済み（record de015496-…）。DNSレコードは Railway 側で DNS_RECORD_STATUS_PROPAGATED まで進んだが、証明書は CERTIFICATE_STATUS_TYPE_VALIDATING_OWNERSHIP のまま＝発行待ち。証明書発行を確認してから MW_SERVER を https://wiki.tsunowa.jp に切替える（RUNBOOK §5 の順序どおり、未切替） |
 
 ## 直した障害（全て実測→修正→再デプロイで解消）
 
