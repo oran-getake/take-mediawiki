@@ -69,7 +69,7 @@ if [ -n "${MW_ADMIN_USER:-}" ] && [ -n "${MW_ADMIN_PASSWORD:-}" ]; then
 fi
 
 # One-time import of the initial 10 articles + main page + Common.css.
-FLAG="/var/www/html/images/.take-imported-v1"
+FLAG="/var/www/html/images/.take-imported-v2"
 if [ -f /opt/take/import.xml ] && [ ! -f "$FLAG" ]; then
   mkdir -p /var/www/html/images
   echo "[take] importing initial articles ..."

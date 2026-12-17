@@ -115,7 +115,7 @@ ARTICLES = {
 ["メディア","技術"]),
 }
 
-def page_xml(title, text, ts="2026-12-18T00:00:00Z"):
+def page_xml(title, text, ts="2026-12-18T00:00:00Z", model="wikitext", fmt="text/x-wiki"):
     t = html.escape(title)
     body = html.escape(text)
     return f"""    <page>
@@ -125,14 +125,16 @@ def page_xml(title, text, ts="2026-12-18T00:00:00Z"):
         <timestamp>{ts}</timestamp>
         <contributor><username>TakeSeed</username></contributor>
         <comment>初期収録（竹プロジェクト）</comment>
-        <model>wikitext</model>
-        <format>text/x-wiki</format>
+        <model>{model}</model>
+        <format>{fmt}</format>
         <text xml:space="preserve">{body}</text>
       </revision>
     </page>"""
 
 pages = [page_xml("メインページ", MAIN_PAGE)]
-pages.append(page_xml("MediaWiki:Common.css", COMMON_CSS))
+# Common.css must carry the CSS content model, otherwise ResourceLoader
+# serves an empty site.styles module and the design never applies.
+pages.append(page_xml("MediaWiki:Common.css", COMMON_CSS, model="css", fmt="text/css"))
 for title, (lead, sections, cats) in ARTICLES.items():
     parts = [lead, ""]
     for h, b in sections:

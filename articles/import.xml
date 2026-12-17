@@ -41,8 +41,8 @@
         <timestamp>2026-12-18T00:00:00Z</timestamp>
         <contributor><username>TakeSeed</username></contributor>
         <comment>初期収録（竹プロジェクト）</comment>
-        <model>wikitext</model>
-        <format>text/x-wiki</format>
+        <model>css</model>
+        <format>text/css</format>
         <text xml:space="preserve">/* 竹 design — from the static edition spec:
    white surfaces: yellow outline (#d9a400 / #ecc94b)
    dark surfaces:  blue outline  (#3d7bff) */
