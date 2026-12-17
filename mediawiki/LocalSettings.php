@@ -73,7 +73,7 @@ $wgGroupPermissions['user']['edit'] = true;
 ## Light anti-spam for an open wiki (no login wall)
 $wgRateLimits['edit']['*'] = [ 20, 60 ];          // 20 edits / 60s per IP
 $wgRateLimits['edit']['user'] = [ 60, 60 ];
-$wgSpamRegex = "/(casino|viagra|cialis)/i";       // starter list, tune later
+$wgSpamRegex = [ "/(casino|viagra|cialis)/i" ];  // starter list, tune later (array required in MW 1.43)
 
 ## Skin: Vector 2022 (default in 1.43). Design colours are applied through
 ## MediaWiki:Common.css (see articles/import.xml) so admins can tune live:
