@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="135" height="135" viewBox="0 0 135 135">
+  <rect width="135" height="135" rx="18" fill="#ffffff" stroke="#d9a400" stroke-width="5"/>
+  <!-- original bamboo-stalk mark, drawn for this site (no third-party logo) -->
+  <g stroke="#2e7d32" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M52 118 V30"/>
+    <path d="M83 118 V48"/>
+  </g>
+  <g stroke="#d9a400" stroke-width="4">
+    <path d="M40 62 H64"/><path d="M40 92 H64"/>
+    <path d="M71 80 H95"/><path d="M71 106 H95"/>
+  </g>
+  <g fill="#43a047">
+    <path d="M52 30 C38 16 24 14 12 18 C20 30 36 36 52 30 Z"/>
+    <path d="M83 48 C97 34 111 32 123 36 C115 48 99 54 83 48 Z"/>
+  </g>
+  <text x="67.5" y="130" text-anchor="middle" font-size="1" fill="none">Take</text>
+</svg>

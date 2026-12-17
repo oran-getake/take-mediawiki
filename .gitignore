@@ -1,0 +1,3 @@
+*.muse-github-snapshot-sync.json
+.env
+LocalSettings.local.php

@@ -1,0 +1,26 @@
+/* 竹 design — from the static edition spec:
+   white surfaces: yellow outline (#d9a400 / #ecc94b)
+   dark surfaces:  blue outline  (#3d7bff) */
+:root { --take-yellow:#d9a400; --take-yellow-soft:#ecc94b; --take-blue:#3d7bff; }
+.mw-page-container, .vector-header-container, .mw-body {
+  border: 2px solid var(--take-yellow) !important;
+  box-shadow: 0 0 0 3px var(--take-yellow-soft);
+  border-radius: 10px;
+}
+.vector-menu-tabs .mw-list-item > a, .infobox, .wikitable, .thumbinner, .catlinks {
+  border: 1.5px solid var(--take-yellow) !important;
+  border-radius: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  .mw-page-container, .vector-header-container, .mw-body,
+  .vector-menu-tabs .mw-list-item > a, .infobox, .wikitable, .thumbinner, .catlinks {
+    border-color: var(--take-blue) !important;
+    box-shadow: 0 0 0 3px var(--take-blue);
+  }
+}
+html.skin-theme-clientpref-night .mw-page-container,
+html.skin-theme-clientpref-night .mw-body {
+  border-color: var(--take-blue) !important;
+  box-shadow: 0 0 0 3px var(--take-blue);
+}
+.mw-logo-wordmark, .mw-logo-tagline { color: inherit; }
