@@ -9,6 +9,12 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends default-mysql-client \
  && rm -rf /var/lib/apt/lists/*
 
+# The 1.43 image can ship with more than one Apache MPM enabled, which makes
+# apache2-foreground die with AH00534 ("More than one MPM loaded").
+# mod_php requires mpm_prefork only.
+RUN a2dismod mpm_event mpm_worker 2>/dev/null || true; \
+    a2enmod mpm_prefork
+
 # Site configuration (environment-driven; no secrets in this file)
 COPY mediawiki/LocalSettings.php /var/www/html/LocalSettings.php
 COPY mediawiki/take-logo.svg /var/www/html/take-logo.svg
