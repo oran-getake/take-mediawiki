@@ -115,7 +115,7 @@ ARTICLES = {
 ["メディア","技術"]),
 }
 
-def page_xml(title, text, ts="2026-12-18T00:00:00Z", model="wikitext", fmt="text/x-wiki"):
+def page_xml(title, text, ts="2026-12-17T00:00:00Z", model="wikitext", fmt="text/x-wiki"):
     t = html.escape(title)
     body = html.escape(text)
     return f"""    <page>
